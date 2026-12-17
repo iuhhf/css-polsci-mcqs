@@ -154,3 +154,4 @@ body.locked nav,body.locked .who{display:none}
 .auth .msg.err{color:var(--wrong)}
 .btn.wide{width:100%;padding:12px}
 .or{text-align:center;color:var(--muted);margin:12px 0;font-size:.85rem}
+.auth .hint{font-weight:400;color:var(--muted);font-size:.8rem}

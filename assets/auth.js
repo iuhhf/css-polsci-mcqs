@@ -24,6 +24,9 @@
     let mode = 'login';
     const draw = (msg, err) => {
       lock(true);
+      // keep what the person already typed when the form is redrawn (e.g. to show an error)
+      const keep = {}; const of = document.getElementById('af');
+      if (of) new FormData(of).forEach((v, k) => { keep[k] = v; });
       app.innerHTML = `
       <section class="auth">
         <img src="assets/icon.svg" alt="" class="auth-logo">
@@ -32,8 +35,8 @@
         <div class="tabs"><button data-m="login" class="${mode === 'login' ? 'on' : ''}">Log in</button><button data-m="signup" class="${mode === 'signup' ? 'on' : ''}">Sign up</button></div>
         <form id="af" novalidate>
           ${mode === 'signup' ? `<label>Your name<input name="name" autocomplete="name" required maxlength="40" placeholder="e.g. Ayesha"></label>` : ''}
-          <label>${opts.idLabel}<input name="id" type="${opts.idType}" autocomplete="${opts.idType === 'email' ? 'email' : 'username'}" required maxlength="60"></label>
-          <label>Password<input name="pw" type="password" autocomplete="${mode === 'login' ? 'current-password' : 'new-password'}" required minlength="6"></label>
+          <label>${opts.idLabel}<input name="id" type="${opts.idType}" autocomplete="${opts.idType === 'email' ? 'email' : 'username'}" autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="60" placeholder="${opts.idType === 'email' ? 'you@example.com' : 'e.g. ayesha123'}">${opts.idType !== 'email' && mode === 'signup' ? '<small class="hint">Pick a short login name, like ayesha123. Use letters and numbers; spaces become _.</small>' : ''}</label>
+          <label>Password${mode === 'signup' ? ' <small class="hint">(any password, at least 6 characters)</small>' : ''}<input name="pw" type="password" autocomplete="${mode === 'login' ? 'current-password' : 'new-password'}" required minlength="6"></label>
           ${mode === 'signup' ? `<label>Confirm password<input name="pw2" type="password" autocomplete="new-password" required minlength="6"></label>` : ''}
           <div class="msg ${err ? 'err' : ''}" role="status">${msg ? esc(msg) : ''}</div>
           <button class="btn gold wide" type="submit">${mode === 'login' ? 'Log in' : 'Create account'}</button>
@@ -42,6 +45,8 @@
         ${mode === 'login' && opts.reset ? `<p class="small center"><a href="#" id="fp">Forgot password?</a></p>` : ''}
         <p class="small muted center">${opts.note}</p>
       </section>`;
+      const nf = document.getElementById('af');
+      Object.entries(keep).forEach(([k, v]) => { const el = nf.querySelector(`[name="${k}"]`); if (el) el.value = v; });
       app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; draw(); });
       const f = document.getElementById('af');
       f.onsubmit = async e => {
@@ -76,6 +81,7 @@
     const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
     return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: 150000, hash: 'SHA-256' }, key, 256));
   }
+  const norm = id => id.trim().toLowerCase().replace(/\s+/g, '_');
   const users = () => { try { return JSON.parse(localStorage.getItem(UK)) || {}; } catch (e) { return {}; } };
   function deviceStore(u, name) {
     const k = 'csspolsci.data.' + u;
@@ -99,13 +105,13 @@
       idLabel: 'Username', idType: 'text', google: null, reset: null,
       note: 'These accounts are saved on this device only. Each person who uses this browser gets their own separate progress.',
       async login(v) {
-        const u = v.id.toLowerCase(), rec = users()[u];
+        const u = norm(v.id), rec = users()[u];
         if (!rec || rec.hash !== await hash(v.pw, rec.salt)) throw new Error('Wrong username or password.');
         deviceEnter(u);
       },
       async signup(v) {
-        const u = v.id.toLowerCase();
-        if (!/^[a-z0-9_.-]{3,30}$/.test(u)) throw new Error('Username: 3–30 letters, numbers, dot, dash or underscore.');
+        const u = norm(v.id);
+        if (!/^[a-z0-9_.-]{3,30}$/.test(u)) throw new Error('Username must be 3–30 characters, using only letters, numbers, dot (.), dash (-) or underscore (_). Example: ayesha123');
         const all = users(); if (all[u]) throw new Error('That username is taken on this device. Choose another or log in.');
         const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
         all[u] = { name: v.name, salt, hash: await hash(v.pw, salt), created: new Date().toISOString() };
