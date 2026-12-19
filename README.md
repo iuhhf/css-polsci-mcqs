@@ -1,16 +1,37 @@
-# CSS Political Science MCQs
+# CSS MCQ Dojo
 
-A free practice site for the MCQ section (Part-I) of the CSS Political Science papers. It covers both Paper I and Paper II.
+A free practice site for the CSS exam. It covers the compulsory subjects and several optional subjects.
+
+## Subjects
+
+- **Compulsory:**
+  - English Essay (syllabus only, because the paper has no MCQs)
+  - English Précis & Composition
+  - General Science & Ability
+  - Current Affairs
+  - Pakistan Affairs
+  - Islamic Studies (English, Urdu, or both side by side)
+- **Optional:**
+  - Political Science (Paper I & II)
+  - Governance & Public Policies
+  - Environmental Sciences
+  - Criminology
+  - Punjabi (in Shahmukhi script)
 
 ## What it includes
 
-- **Past papers, 2000–2026.** Every FPSC Political Science MCQ that could be found, listed by year. Each answer was checked again, and each question has a short explanation. A note is added where the right answer has changed since the exam (for example, office-holders or numbers of members).
-- **Practice questions.** Original MCQs on syllabus points that past papers have not yet asked.
-- **Topic-wise practice.** Questions are grouped by topic: Western thinkers, Muslim thinkers, the Islamic state, ideologies, government systems, the USA, the UK, France, China, Turkey, Iran, India, Pakistan's constitutions, foreign policy, and international organisations.
-- **Mock tests.** 20 MCQs in 30 minutes, the same format as the exam. There is also a 50-question mixed marathon.
-- **Repeated MCQs.** Questions FPSC has asked in more than one year.
-- **Accounts.** Everyone must sign up or log in first, and each person's progress, mistakes and mock scores are kept separately.
+For each subject:
+
+- **Past-paper MCQs.** Listed by year. Every answer was checked again, and each question has a short explanation. A note is added where the right answer has changed since the exam (for example, office-holders or numbers of members).
+- **Practice questions.** Original MCQs, marked *Practice*.
+- **Topic-wise practice and repeated questions.**
+- **Timed mock tests.**
 - **My mistakes and search.**
+- **Syllabus by frequency.** The official FPSC syllabus, with every topic ranked by how often it has appeared in past papers. The score is the number of MCQs asked plus 3 × the number of descriptive questions asked.
+
+## Accounts
+
+Everyone must sign up or log in first. Each person's progress, mistakes and mock scores are kept separately.
 
 ## Run it locally
 
@@ -18,29 +39,32 @@ Open `index.html` in any browser. It has no build step and no dependencies.
 
 ## Publish on GitHub Pages
 
-1. Push this folder to a GitHub repository.
-2. In the repository, go to **Settings → Pages**.
-3. Under **Source**, choose *Deploy from a branch*. Select `main` and the `/ (root)` folder.
-4. The site appears at `https://<username>.github.io/<repo>/`.
+In the repository, go to **Settings → Pages**. Choose *Deploy from a branch*, then select `main` and `/ (root)`.
 
 ## Data
 
-All questions are in `data/questions.js` (`window.MCQ`). Each question has these fields:
+- `data/subjects.js` lists the subjects.
+- Each subject's questions, syllabus and topic frequencies are in `data/<subject>.js`, which sets `window.MCQDATA[<subject>]`.
+
+Each question has these fields:
 
 | Field | Meaning |
 |---|---|
 | `id` | Question id |
-| `p` | Paper: `"I"` or `"II"` |
+| `p` | Paper; empty when the subject has only one paper |
 | `y` | Exam year; missing for practice questions |
-| `t` | Topic key |
+| `t` | Topic id |
 | `q` | Question text |
 | `o` | Options |
 | `a` | Index of the correct option |
 | `e` | Explanation |
-| `d` | Update note, used when the answer was true only at the time of the exam |
+| `d` | Update note |
 | `r` | Years in which the question was repeated |
+| `qu`, `ou`, `eu` | Urdu text of the question, options and explanation (Islamic Studies) |
 
-## Accounts and login
+Urdu and Punjabi text uses the bundled Noto Nastaliq Urdu font (SIL Open Font License, see `fonts/OFL.txt`).
+
+## Login modes
 
 The site has two login modes. You switch between them in `assets/config.js`.
 

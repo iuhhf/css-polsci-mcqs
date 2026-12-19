@@ -155,3 +155,34 @@ body.locked nav,body.locked .who{display:none}
 .btn.wide{width:100%;padding:12px}
 .or{text-align:center;color:var(--muted);margin:12px 0;font-size:.85rem}
 .auth .hint{font-weight:400;color:var(--muted);font-size:.8rem}
+/* ---------- multi-subject ---------- */
+#subnav{background:rgba(36,21,43,.96);border-bottom:2px solid var(--line);padding:8px 16px}
+#subnav[hidden]{display:none}
+.subhead{max-width:980px;margin:0 auto 6px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.subhead b{font-size:1.02rem}
+.back{color:var(--gold);text-decoration:none;font-size:.88rem;font-weight:600}
+.tabs2{max-width:980px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs2::-webkit-scrollbar{display:none}
+.tabs2 a{flex:none;color:var(--paper);text-decoration:none;padding:5px 11px;border-radius:999px;font-size:.86rem;font-weight:600;border:1px solid var(--line)}
+.tabs2 a.on,.tabs2 a:hover{background:var(--red);border-color:var(--red);color:#fff}
+.card.subj{position:relative}
+.card.subj .small{margin-top:6px}
+.ns{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",serif;line-height:2.15;font-size:1.08em}
+.ur{direction:rtl;text-align:right;display:block;margin-top:8px;padding:6px 10px;border-right:3px solid var(--gold);background:rgba(242,193,78,.06);border-radius:8px}
+.opts .ur{margin-top:2px;padding:0 6px;border:0;background:none}
+.langs{gap:6px;margin:6px 0 12px}
+.tablewrap{overflow-x:auto;margin:10px 0 18px;border-radius:var(--radius);border:2px solid var(--line)}
+table.rank{width:100%;border-collapse:collapse;font-size:.9rem}
+table.rank th,table.rank td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.rank th{background:var(--panel);color:var(--gold);position:sticky;top:0}
+table.rank tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+table.rank td:first-child{font-weight:800;color:var(--gold);width:2.5em}
+.yrs{color:var(--muted);font-size:.8rem}
+details.syl{cursor:default}
+details.syl summary{cursor:pointer;list-style:none;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+details.syl summary::-webkit-details-marker{display:none}
+details.syl summary::before{content:"▸";color:var(--red)}
+details.syl[open] summary::before{content:"▾"}
+details.syl ul{margin:10px 0 0;padding-left:18px}
+details.syl li{margin:6px 0}
+.dated{display:block;margin-top:6px;color:var(--gold);font-size:.85rem}
